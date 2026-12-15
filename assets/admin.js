@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var body=document.body,HASH=body.dataset.h,KEY='lcc-photos-v3',SK='lcc-admin';
+var body=document.body,HASH=body.dataset.h,KEY='lcc-photos-v4',SK='lcc-admin';
 var SB=location.pathname.replace(/admin\/?(index\.html)?$/,'');
 var M=null,OV={v:1,groups:{},uploads:{}},cur=null,query='',libCb=null,libMode='browse',fileCb=null,saveT=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
