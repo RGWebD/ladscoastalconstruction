@@ -364,3 +364,5 @@ body.noscroll{overflow:hidden}
 .mcall{display:grid;gap:.8rem}
 @media(max-width:760px){.callbar a{font-size:1.05rem;letter-spacing:.05em}}
 #mnav .mcall{display:grid;gap:.8rem}
+.emp{display:none!important}
+.split.nophoto{grid-template-columns:1fr;max-width:52rem;margin-left:auto;margin-right:auto}

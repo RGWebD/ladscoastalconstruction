@@ -114,3 +114,23 @@ body.modal{overflow:hidden}
 }
 .ah .acts{display:flex;gap:.5rem;align-items:center}
 @media(max-width:860px){.ah{position:static}.ah .btn.sm{padding:.5rem .6rem;font-size:.85rem}}
+
+/* publish bar + remove/empty states */
+#pubbar{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;gap:.6rem;padding:.6rem clamp(.7rem,2vw,1.4rem);background:var(--navy);color:#fff;border-top:5px solid var(--sun);box-shadow:0 -8px 24px rgba(0,0,0,.3)}
+#pubbar[hidden]{display:none}
+#pubbar .sp{flex:1}#pubst{font-size:.95rem;line-height:1.25}#pubbar.dirty{border-top-color:var(--orange)}#pubbar.dirty #pubst b{color:var(--sun)}
+#pubbar .btn.sm{padding:.65rem 1.1rem;font-size:1rem;min-height:44px;white-space:nowrap}
+#pubbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);box-shadow:none}
+#pubbar .btn:disabled{opacity:.45;cursor:not-allowed}
+body.adm #app{padding-bottom:84px}
+#toast{bottom:96px!important}
+.pc.empty{cursor:default;background:#fbf0ee;border-style:dashed}
+.th.emp-th{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#e9eef1,#e9eef1 10px,#f4f7f8 10px,#f4f7f8 20px);color:#4a5d6a;font:700 .95rem var(--body);border:3px dashed #9fb0ba;box-shadow:none}
+.th.emp-th small{font-weight:500;font-size:.75rem}
+#libempty{padding:.6rem 1rem;border-bottom:2px solid #c4cfd6;background:#fff}
+#libempty[hidden]{display:none}
+.lt .rmsite{display:block;width:100%;margin-top:.4rem;min-height:40px;border:2px solid #b3261e;background:#fff;color:#b3261e;font:800 .8rem var(--body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border-radius:3px}
+.lt .rmsite:active,.lt .rmsite:hover{background:#b3261e;color:#fff}
+.pc .ac .dl{background:#fff;color:#b3261e;border-color:#b3261e}.pc .ac .dl:disabled{color:#9aa;border-color:#c4cfd6}
+@media(max-width:860px){#pubbar{flex-wrap:wrap}#pubst{flex:1 1 100%;font-size:.88rem}#pubbar .sp{display:none}#pubbar .btn.sm{flex:1}#pubbar{gap:.4rem;padding:.5rem .7rem}body.adm #app{padding-bottom:128px}#toast{bottom:136px!important;width:calc(100% - 24px);text-align:center}}
+
