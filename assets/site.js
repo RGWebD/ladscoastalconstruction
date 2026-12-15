@@ -70,17 +70,29 @@ if(lb&&items.length){var im=$('img',lb);
   if(e.key==='Tab'){var f=$$('button',lb);var a=document.activeElement,ix=f.indexOf(a);e.preventDefault();f[(ix+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(li+(d<0?1:-1))});
 }
-/* planner */
-var pl=$('#planner');
-if(pl){var rg=$('#len',pl),run=$('.run i',pl),rb=$('.run b',pl);
- function upd(){var v=+rg.value;run.style.width=(8+(v-25)/475*88)+'%';rb.textContent=v+' ft'}
- rg&&rg.addEventListener('input',upd);upd();
- function body(){var f=new FormData(pl);var t=f.get('type')||'Not sure yet';var lines=['Project type: '+t];
-  if(/seawall/i.test(t))lines.push('Approx. shoreline length: '+f.get('len')+' ft');
-  lines.push('Town: '+(f.get('town')||''));lines.push('Name: '+(f.get('name')||''));lines.push('Phone: '+(f.get('phone')||''));if(f.get('msg'))lines.push('','Notes: '+f.get('msg'));return lines.join('\n')}
- pl.addEventListener('submit',function(e){e.preventDefault();var s=encodeURIComponent('Free estimate request - '+(new FormData(pl).get('type')||'project'));location.href='mailto:'+pl.dataset.mail+'?subject='+s+'&body='+encodeURIComponent(body())});
- var tx=$('#planText');tx&&tx.addEventListener('click',function(e){e.preventDefault();location.href='sms:'+pl.dataset.sms+'?&body='+encodeURIComponent(body())});
-}
+/* lead form: mailto fallback now, real endpoint later.
+   Config lives in build.py: FORM_ENDPOINT. Empty = open a pre-filled email to jeffrey@ladsconstructionllc.com (nothing is sent from the page).
+   Set FORM_ENDPOINT to a Formspree / Web3Forms / serverless POST URL and rebuild: the same fields are POSTed as FormData, no JS change needed. */
+$$('form.qform').forEach(function(f){
+ var err=$('.ferr',f),ok=$('.fok',f);
+ function v(n){var e=f.elements[n];return e?String(e.value||'').trim():''}
+ function bad(el,msg){err.textContent=msg;if(el){el.setAttribute('aria-invalid','true');el.focus()}}
+ function lines(){var l=['Name: '+v('name'),'Phone: '+v('phone')];if(f.elements.email)l.push('Email: '+v('email'));l.push('Town: '+v('town'),'Service: '+v('service'));var pr=f.querySelector('input[name=pref]:checked');l.push('Preferred contact: '+(pr?pr.value:'Call'));if(v('msg'))l.push('','Project details:',v('msg'));l.push('','Sent from the Lad\u2019s Coastal Construction website form.');return l.join('\n')}
+ function done(html){ok.innerHTML=html;ok.hidden=false;ok.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ function fallback(){var sub='Free estimate request: '+v('service')+' in '+v('town');done('Your email app should open with your details filled in. Press <strong>Send</strong> there to reach Jeffrey. Nothing has been sent from this page yet. No email app? <a href="tel:'+f.dataset.tel+'">Call Jeffrey</a> or <a href="'+f.dataset.sms+'">text Jeffrey</a>.');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(lines())}
+ f.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')){e.target.removeAttribute('aria-invalid');err.textContent=''}});
+ f.addEventListener('submit',function(e){e.preventDefault();err.textContent='';ok.hidden=true;$$('[aria-invalid]',f).forEach(function(x){x.removeAttribute('aria-invalid')});
+  if(v('website'))return done('Thank you.');
+  var nm=f.elements.name,ph=f.elements.phone,em=f.elements.email,pd=v('phone').replace(/\D/g,''),mail=v('email');
+  if(!v('name'))return bad(nm,'Please tell us your name.');
+  if(!pd&&!mail)return bad(ph,'Please add a phone number'+(em?' or an email':'')+' so Jeffrey can reach you.');
+  if(v('phone')&&pd.length<7)return bad(ph,'That phone number looks too short. Please check it.');
+  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return bad(em,'That email address does not look right. Please check it.');
+  var ep=f.dataset.endpoint;
+  if(!ep)return fallback();
+  var btn=$('button[type=submit]',f);btn.disabled=true;
+  fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){btn.disabled=false;if(r.ok){f.reset();done('Thank you. Jeffrey will get back to you by '+(v('pref')||'phone')+' soon.')}else fallback()}).catch(function(){btn.disabled=false;fallback()})});
+});
 /* live open status */
 var lv=$$('.live');
 if(lv.length){var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;var open=d>=1&&d<=6&&h>=7&&h<18;
