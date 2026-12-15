@@ -1,0 +1,25 @@
+# Lad’s Coastal Construction
+
+> State certified general contractor in Flagler Beach, FL. Commercial construction and renovations, vinyl and coquina seawalls, docks, boardwalks and helical pile foundations. Design preview by RGWebD.
+
+Phone: (386) 406-9534
+Email: jeffrey@ladsconstructionllc.com
+Google profile: https://www.google.com/maps?cid=4676470063461687168
+Hours: Monday-Saturday 7:00 AM-6:00 PM, closed Sunday
+
+## Services
+- [Vinyl & Coquina Seawalls](https://rgwebd.github.io/ladscoastalconstruction/services/seawalls/)
+- [Commercial Buildings & Renovations](https://rgwebd.github.io/ladscoastalconstruction/services/commercial-buildings-renovations/)
+- [Structural Foundations, Tiebacks & Underpinning](https://rgwebd.github.io/ladscoastalconstruction/services/structural-foundations-tiebacks-underpinning/)
+
+## Service areas
+- [Flagler Beach, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/flagler-beach/)
+- [Palm Coast, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/palm-coast/)
+- [Deltona, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/deltona/)
+- [Daytona, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/daytona/)
+- [Port Orange, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/port-orange/)
+- [Sanford, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/sanford/)
+- [Ormond Beach, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/ormond-beach/)
+- [St. Johns, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/st-johns/)
+- [Ponte Vedra Beach, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/ponte-vedra-beach/)
+- [Lakeside, FL](https://rgwebd.github.io/ladscoastalconstruction/service-areas/lakeside/)
